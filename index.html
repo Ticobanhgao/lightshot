@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screenshot by Lightshot</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #2b2b2b;
+            font-family: Arial, sans-serif;
+            color: #ccc;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        /* Thanh công cụ giả của Lightshot */
+        .header {
+            background-color: #1f1f1f;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #111;
+            justify-content: space-between;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo span {
+            background: #8e44ad;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        /* Khu vực chứa ảnh giả */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .fake-box {
+            width: 500px;
+            max-width: 90%;
+            height: 300px;
+            background-color: #1e1e1e;
+            border: 1px dashed #555;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+        }
+        .spinner {
+            border: 4px solid #444;
+            border-top: 4px solid #8e44ad;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Màn hình Jumpscare ẩn */
+        #scare-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+            z-index: 9999;
+        }
+        #scare-screen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body onclick="triggerScare()">
+
+    <div class="header">
+        <div class="logo"><span>prnt.sc</span> Lightshot</div>
+        <div style="font-size: 13px; color: #888;">Captured with Lightshot</div>
+    </div>
+
+    <div class="content">
+        <div class="fake-box">
+            <div class="spinner"></div>
+            <div>Đang tải ảnh chụp màn hình...</div>
+            <div style="font-size: 12px; color: #777; margin-top: 8px;">(Nhấn vào đây nếu ảnh không tự hiển thị)</div>
+        </div>
+    </div>
+
+    <!-- Khu vực hiện ảnh hù dọa -->
+    <div id="scare-screen">
+        <!-- Thay link ảnh kinh dị của bạn vào dòng dưới -->
+        <img src="https://imgur.com" alt="scare">
+    </div>
+
+    <!-- Thay link âm thanh tiếng hét (.mp3) vào dòng dưới -->
+    <audio id="scream-sound" src="https://myinstants.com" preload="auto"></audio>
+
+    <script>
+        let triggered = false;
+        function triggerScare() {
+            if (triggered) return;
+            triggered = true;
+
+            // Phóng to toàn màn hình
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            }
+
+            // Hiện ảnh và phát tiếng max âm lượng
+            document.getElementById('scare-screen').style.display = 'block';
+            let audio = document.getElementById('scream-sound');
+            audio.volume = 1.0;
+            audio.play();
+        }
+    </script>
+</body>
+</html>
